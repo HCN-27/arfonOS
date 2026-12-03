@@ -1,0 +1,11 @@
+pkgname=arfonos-config
+pkgver=0.2
+pkgrel=1
+pkgdesc="arfonOS configuration files (theme)"
+arch=('any')
+license=('MIT')
+source=('drawer.rassi')
+
+package() {
+    install -Dm644 "$srcdir/drawer.rassi" "$pkgdir/usr/share/arfonos/themes/drawer.rassi"
+}

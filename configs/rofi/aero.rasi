@@ -1,0 +1,65 @@
+configuration {
+  modi: drun;
+  show-icons: true;
+  icon-theme: "breeze";
+  drun-display-format: "{name}";
+  display-drun: "Поиск";
+}
+
+* {
+  font: "Sans 13";
+  text-color: #ffffff;
+  background-color: transparent;
+  glass-hi: rgba(255, 255, 255, 0.65);
+  glass-lo: rgba(255, 255, 255, 0.12);
+  edge: rgba(255, 255, 255, 0.80);
+}
+
+window {
+  location: north;
+  anchor: north;
+  width: 720px;
+  height: 1532px;
+  transparency: "real";
+  background-color: rgba(0, 150, 255, 0.4);
+  padding: 70px 24px 24px 24px;
+}
+
+mainbox { children: [ inputbar, listview ]; spacing: 36px; }
+
+inputbar {
+  children: [ prompt, entry ];
+  spacing: 14px;
+  padding: 18px 24px;
+  border: 2px;
+  border-radius: 32px;
+  border-color: @edge;
+  background-image: linear-gradient(to bottom, @glass-hi, @glass-lo);
+}
+prompt { text-color: #e6f6ff; }
+entry { placeholder: "Найти приложение"; placeholder-color: rgba(255,255,255,0.75); }
+
+listview {
+  columns: 4;
+  lines: 5;
+  fixed-columns: true;
+  spacing: 14px;
+  scrollbar: false;
+}
+
+element {
+  orientation: vertical;
+  spacing: 8px;
+  padding: 14px 4px;
+  border-radius: 24px;
+}
+
+element normal.normal, element alternate.normal { background-color: transparent; }
+element selected.normal, element selected.active {
+  border: 1px;
+  border-color: @edge;
+  background-image: linear-gradient(to bottom, rgba(255,255,255,0.70), rgba(160,220,255,0.30));
+}
+element-icon { size: 72px; horizontal-align: 0.5; }
+element-text { horizontal-align: 0.5; text-color: inherit; }
+

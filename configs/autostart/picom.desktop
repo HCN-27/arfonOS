@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Picom
+Exec=picom --config /home/arfon0s/.config/picom/picom.conf
+Terminal=false
+X-GNOME-Autostart-enabled=true
