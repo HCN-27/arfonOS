@@ -1,11 +1,31 @@
+# Maintainer: HCN-27
 pkgname=arfonos-config
-pkgver=0.2
+pkgver=0.3
 pkgrel=1
-pkgdesc="arfonOS configuration files (theme)"
+pkgdesc="arfonOS configuration files (Frutiger Aero theme, LXQt, picom, rofi)"
 arch=('any')
+url="https://github.com/HCN-27/arfonOS"
 license=('MIT')
-source=('drawer.rassi')
+depends=('lxqt-panel' 'openbox' 'picom' 'rofi')
+source=('drawer.rasi')
+sha256sums=('SKIP')
+
+# Конфиги берутся из каталога configs/ в корне репозитория
+_configs="$startdir/../../configs"
 
 package() {
-    install -Dm644 "$srcdir/drawer.rassi" "$pkgdir/usr/share/arfonos/themes/drawer.rassi"
+    local xdg="$pkgdir/usr/share/arfonos/xdg"
+
+    # Темы rofi: /usr/share/rofi/themes — стандартный путь поиска rofi
+    install -Dm644 "$srcdir/drawer.rasi"          "$pkgdir/usr/share/rofi/themes/arfonos-drawer.rasi"
+    install -Dm644 "$_configs/rofi/aero.rasi"     "$pkgdir/usr/share/rofi/themes/arfonos-aero.rasi"
+
+    # Системные конфиги отдельно от /etc/xdg, чтобы не конфликтовать
+    # с файлами пакетов picom и lxqt-panel
+    install -Dm644 "$_configs/picom/picom.conf"       "$xdg/picom.conf"
+    install -Dm644 "$_configs/lxqt/panel.conf"        "$xdg/lxqt/panel.conf"
+    install -Dm644 "$_configs/autostart/picom.desktop" "$xdg/autostart/picom.desktop"
+
+    # Подключает /usr/share/arfonos/xdg в XDG_CONFIG_DIRS
+    install -Dm644 "$_configs/profile.d/arfonos.sh"   "$pkgdir/etc/profile.d/arfonos.sh"
 }

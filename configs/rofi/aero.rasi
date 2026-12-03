@@ -1,5 +1,5 @@
 configuration {
-  modi: drun;
+  modi: "drun";
   show-icons: true;
   icon-theme: "breeze";
   drun-display-format: "{name}";
@@ -7,11 +7,11 @@ configuration {
 }
 
 * {
+  /* rofi не поддерживает @переменные внутри linear-gradient(),
+     поэтому цвета стекла прописаны в градиентах напрямую */
   font: "Sans 13";
   text-color: #ffffff;
   background-color: transparent;
-  glass-hi: rgba(255, 255, 255, 0.65);
-  glass-lo: rgba(255, 255, 255, 0.12);
   edge: rgba(255, 255, 255, 0.80);
 }
 
@@ -34,7 +34,7 @@ inputbar {
   border: 2px;
   border-radius: 32px;
   border-color: @edge;
-  background-image: linear-gradient(to bottom, @glass-hi, @glass-lo);
+  background-image: linear-gradient(to bottom, rgba(255,255,255,0.65), rgba(255,255,255,0.12));
 }
 prompt { text-color: #e6f6ff; }
 entry { placeholder: "Найти приложение"; placeholder-color: rgba(255,255,255,0.75); }
@@ -43,6 +43,7 @@ listview {
   columns: 4;
   lines: 5;
   fixed-columns: true;
+  flow: horizontal;
   spacing: 14px;
   scrollbar: false;
 }
@@ -62,4 +63,3 @@ element selected.normal, element selected.active {
 }
 element-icon { size: 72px; horizontal-align: 0.5; }
 element-text { horizontal-align: 0.5; text-color: inherit; }
-

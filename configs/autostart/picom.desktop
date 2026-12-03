@@ -1,6 +1,10 @@
 [Desktop Entry]
 Type=Application
 Name=Picom
-Exec=picom --config /home/arfon0s/.config/picom/picom.conf
+Comment=arfonOS compositor
+# Без жёсткого пути: picom сам найдёт ~/.config/picom/picom.conf,
+# а если его нет — системный конфиг arfonOS через XDG_CONFIG_DIRS.
+Exec=picom
 Terminal=false
 X-GNOME-Autostart-enabled=true
+X-LXQt-Need-Tray=false
